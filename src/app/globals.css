@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Colours from Bangladeshi rickshaw art: peacock (brand), marigold (sun) and hibiscus (bloom). */
+@theme {
+  --color-brand-50: #f2f7f7;
+  --color-brand-100: #dfe9ea;
+  --color-brand-200: #bfd3d6;
+  --color-brand-600: #12798a;
+  --color-brand-700: #0f6674;
+  --color-brand-800: #0b4d5a;
+  --color-brand-900: #083a45;
+  --color-brand-950: #05262e;
+  --color-sun-50: #fff7e2;
+  --color-sun-100: #ffebb8;
+  --color-sun-300: #ffd066;
+  --color-sun-400: #ffb627;
+  --color-sun-500: #f59f00;
+  --color-bloom-50: #fdebf2;
+  --color-bloom-600: #c81e5b;
+  --color-bloom-700: #a5154a;
+  --color-surface: #ffffff; /* page and cards */
+  --color-ink: #05262e; /* text on yellow buttons */
+  --color-line: #7d989d; /* borders of form fields */
+  --shadow-card: 0 1px 2px rgb(5 38 46 / 0.06);
+  --shadow-lift: 0 1px 2px rgb(5 38 46 / 0.06), 0 16px 40px -12px rgb(5 38 46 / 0.22);
+}
+
+@theme inline {
+  --font-sans: var(--font-body), var(--font-bangla), system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 5.5rem; }
+  /* Clipping keeps full-width bands from causing a sideways scrollbar. */
+  body { @apply overflow-x-clip bg-surface antialiased; }
+  main { @apply text-brand-950; }
+  h1, h2, h3 { @apply tracking-tight text-brand-950; }
+  h1, h2 { @apply text-balance leading-tight; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-bloom-600; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2 text-center font-semibold transition-[background-color,border-color,color,box-shadow,translate] duration-200 active:translate-y-px disabled:cursor-default disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-sun-400 text-ink hover:bg-sun-300; }
+  .btn-secondary { @apply border-brand-200 bg-surface text-brand-900 hover:border-brand-600 hover:bg-brand-50; }
+  .btn-danger { @apply border-red-700 bg-surface text-red-800 hover:bg-red-50; }
+  .btn-soft { @apply bg-brand-50 text-brand-800 hover:bg-brand-100; }
+  .btn-small { @apply min-h-9 max-w-full px-3.5 py-1 text-sm; }
+  .btn-small { overflow-wrap: anywhere; }
+
+  /* Text directly below or above a small button needs some air. */
+  .btn-small + p, p:has(> .btn-small) + p { margin-top: 0.375rem; }
+
+  .card { @apply rounded-2xl border border-brand-100 bg-surface shadow-card; }
+  .card-link { @apply transition-[box-shadow,border-color,translate] duration-300 hover:border-brand-200 hover:shadow-lift; }
+  .panel { @apply rounded-2xl bg-brand-50; }
+  .field { @apply min-h-12 rounded-xl border border-line bg-surface px-3.5 py-2 transition-[border-color,box-shadow] hover:border-brand-600 focus:border-brand-600 focus:shadow-[0_0_0_4px_var(--color-brand-100)] focus:outline-none aria-invalid:border-red-700; }
+  select.field {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312798a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+  }
+  .page-title { @apply break-words text-3xl font-bold sm:text-4xl; }
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  /* Admin pages: white cards on a tinted page. */
+  body:has(.admin-area) { background-color: #eaf1f1; }
+  .admin-area .panel { @apply border border-brand-100 bg-surface; }
+  .admin-area .btn-soft { @apply bg-brand-100 hover:bg-brand-200; }
+  .admin-area .card > details > summary { @apply rounded-2xl transition-colors hover:bg-brand-50; }
+
+  /* As wide as the window, inside the centred page. */
+  .bleed { margin-inline: calc(50% - 50vw); }
+}
+
+/* Dark mode. The footer is always dark, so only the navbar and the page change:
+   the pale shades become deep ones, and the deep shades used for text become pale. Paper always gets the light colours. */
+@media screen {
+  [data-theme=dark] {
+    color-scheme: dark;
+    --color-surface: #071c22;
+    --color-line: #4f818b;
+  }
+
+  [data-theme=dark] :is(main, .site-header) {
+    --color-brand-50: #0c2b33;
+    --color-brand-100: #15414b;
+    --color-brand-200: #225a66;
+    --color-brand-600: #3b93a1;
+    --color-brand-700: #6fbcc6;
+    --color-brand-800: #9bd3d9;
+    --color-brand-900: #d5edef;
+    --color-brand-950: #e8f5f6;
+    --color-sun-100: #453409;
+    --color-bloom-600: #ff85ad;
+    --color-red-50: #35161b;
+    --color-red-100: #4a1c22;
+    --color-red-300: #8a3a43;
+    --color-red-700: #ef7d85;
+    --color-red-800: #ffa3a8;
+    --color-red-900: #ffc9cc;
+    --color-amber-100: #45330a;
+    --color-amber-900: #ffdf94;
+    --color-gray-200: #28373b;
+    --color-gray-800: #d6dfe1;
+  }
+
+  body:has(.admin-area):is([data-theme=dark] *) { background-color: #041216; }
+
+  [data-theme=dark] .leaflet-container { background: #0c2b33; }
+  [data-theme=dark] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+  [data-theme=dark] .leaflet-container :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip, .leaflet-bar a, .leaflet-control-attribution) {
+    background: #0c2b33;
+    color: #e8f5f6;
+  }
+  [data-theme=dark] .leaflet-container .leaflet-bar a { border-color: #225a66; }
+  [data-theme=dark] .leaflet-container :is(.leaflet-popup-content, .leaflet-control-attribution) a { color: #9bd3d9; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spot-panel[open] { animation: panel 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  /* As long as a photo stays in PhotoHero. */
+  .slide-line { animation: slide-line 6s linear; }
+}
+@keyframes panel {
+  from { opacity: 0; transform: translateY(2.5rem); }
+}
+@keyframes slide-line {
+  from { width: 0; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  main { print-color-adjust: exact; }
+  .leaflet-control-zoom { display: none; }
+}
